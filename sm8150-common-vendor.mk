@@ -160,6 +160,14 @@ PRODUCT_PACKAGES += \
     libgsl \
     libllvm-glnext \
     libllvm-qcom \
+    libOpenCL_adreno \
+    libVkLayer_ADRENO_qprofiler \
+    libadreno_app_profiles \
+    libgpudataproducer \
+    libkcl \
+    libkernelmanager \
+    libllvm-qgl \
+    vendor.qti.qspmhal@1.0 \
     libmdsprpc \
     libscveCommon \
     libscveCommon_stub \
