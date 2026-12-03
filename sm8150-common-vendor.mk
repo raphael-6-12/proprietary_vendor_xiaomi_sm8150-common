@@ -112,7 +112,6 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/sm8150-common/proprietary/vendor/etc/sec_config:$(TARGET_COPY_OUT_VENDOR)/etc/sec_config \
     vendor/xiaomi/sm8150-common/proprietary/vendor/etc/seccomp_policy/atfwd@2.0.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/atfwd@2.0.policy \
     vendor/xiaomi/sm8150-common/proprietary/vendor/etc/seccomp_policy/codec2.vendor.base-arm.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.base-arm.policy \
-    vendor/xiaomi/sm8150-common/proprietary/vendor/etc/seccomp_policy/codec2.vendor.ext-arm.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext-arm.policy \
     vendor/xiaomi/sm8150-common/proprietary/vendor/etc/seccomp_policy/imsrtp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/imsrtp.policy \
     vendor/xiaomi/sm8150-common/proprietary/vendor/etc/seccomp_policy/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
     vendor/xiaomi/sm8150-common/proprietary/vendor/etc/seccomp_policy/vendor.qti.hardware.dsp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/vendor.qti.hardware.dsp.policy \
@@ -142,39 +141,27 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     btaudio_offload_if \
-    eglSubDriverAndroid \
-    libEGL_adreno \
-    libGLESv1_CM_adreno \
-    libGLESv2_adreno \
     libq3dtools_adreno \
     libq3dtools_esx \
     vendor.qti.hardware.bluetooth_audio@2.0-impl \
     vendor.qti.hardware.capabilityconfigstore@1.0-impl \
-    vulkan.adreno \
-    libC2D2 \
     libCB \
     libOpenCL \
     libadreno_utils \
     libadsp_default_listener \
     libadsprpc \
     libbluetooth_audio_session_qti \
-    libc2d30_bltlib \
     libcdsp_default_listener \
     libcdsprpc \
     libdiag \
     libfastcvdsp_stub \
     libfastcvopt \
     libgsl \
-    libllvm-glnext \
     libllvm-qcom \
     libOpenCL_adreno \
-    libVkLayer_ADRENO_qprofiler \
-    libadreno_app_profiles \
     libgpudataproducer \
     libkcl \
     libkernelmanager \
-    libllvm-qgl \
-    vendor.qti.qspmhal@1.0 \
     libmdsprpc \
     libscveCommon \
     libscveCommon_stub \
