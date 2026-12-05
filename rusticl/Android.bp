@@ -1,0 +1,61 @@
+// Open-source OpenCL: Mesa rusticl on freedreno/KGSL (64-bit) behind the Khronos ICD loader
+// (both ABIs; the 32-bit loader finds no platform). See README.md for sources and rebuilding.
+
+// GitHub refuses files over 100 MB, so the library is stored in two parts.
+genrule {
+    name: "libRusticlOpenCL_joined",
+    srcs: [
+        "lib64/libRusticlOpenCL.so.part0",
+        "lib64/libRusticlOpenCL.so.part1",
+    ],
+    out: ["libRusticlOpenCL.so"],
+    cmd: "cat $(in) > $(out)",
+}
+
+cc_prebuilt_library_shared {
+    name: "libRusticlOpenCL",
+    owner: "mesa",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [":libRusticlOpenCL_joined"],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libsync",
+                "libz",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libOpenCL",
+    owner: "khronos",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: ["lib/libOpenCL.so"],
+        },
+        android_arm64: {
+            srcs: ["lib64/libOpenCL.so"],
+        },
+    },
+    shared_libs: [
+        "libc",
+        "libm",
+        "libdl",
+    ],
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
