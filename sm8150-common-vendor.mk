@@ -134,12 +134,8 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     btaudio_offload_if \
-    libq3dtools_adreno \
-    libq3dtools_esx \
     vendor.qti.hardware.bluetooth_audio@2.0-impl \
     vendor.qti.hardware.capabilityconfigstore@1.0-impl \
-    libCB \
-    libOpenCL \
     libadreno_utils \
     libadsp_default_listener \
     libadsprpc \
@@ -150,7 +146,6 @@ PRODUCT_PACKAGES += \
     libfastcvdsp_stub \
     libfastcvopt \
     libgsl \
-    libllvm-qcom \
     libgpudataproducer \
     libmdsprpc \
     libscveCommon \
