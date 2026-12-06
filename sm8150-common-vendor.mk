@@ -261,6 +261,7 @@ PRODUCT_PACKAGES += \
     libdsutils \
     libgdtap \
     libgps.utils \
+    libgpudataproducer \
     libhdr_tm \
     libhexagon_nn_stub \
     libhta \
