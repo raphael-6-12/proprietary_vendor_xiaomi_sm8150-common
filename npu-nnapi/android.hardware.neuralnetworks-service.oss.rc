@@ -1,0 +1,6 @@
+# Open-source NNAPI devices oss-hta (NPU) and oss-gpu (GPU), next to Qualcomm's NN HAL.
+service vendor.neuralnetworks-oss /vendor/bin/hw/android.hardware.neuralnetworks-service.oss
+    class hal
+    user system
+    group system
+    task_profiles NNApiHALPerformance
