@@ -219,11 +219,8 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libadreno_utils.so",
             ],
             shared_libs: [
-                "libgsl",
-                "libc++",
-                "libc",
-                "libm",
                 "libdl",
+                "libc",
             ],
         },
         android_arm64: {
@@ -231,11 +228,8 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libadreno_utils.so",
             ],
             shared_libs: [
-                "libgsl",
-                "libc++",
-                "libc",
-                "libm",
                 "libdl",
+                "libc",
             ],
         },
     },
@@ -582,90 +576,6 @@ cc_prebuilt_library_shared {
                 "libOpenCL",
                 "libfastcvdsp_stub",
                 "libcdsprpc",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libgpudataproducer",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libgpudataproducer.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libz",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libgpudataproducer.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libz",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libgsl",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libgsl.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libz",
-                "libsync",
-                "libion",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libgsl.so",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libz",
-                "libsync",
-                "libion",
                 "libc++",
                 "libc",
                 "libm",

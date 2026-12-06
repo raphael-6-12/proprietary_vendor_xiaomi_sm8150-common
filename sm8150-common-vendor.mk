@@ -147,8 +147,6 @@ PRODUCT_PACKAGES += \
     libdiag \
     libfastcvdsp_stub \
     libfastcvopt \
-    libgpudataproducer \
-    libgsl \
     libmdsprpc \
     libscveCommon \
     libscveCommon_stub \
