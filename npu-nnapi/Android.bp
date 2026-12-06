@@ -17,8 +17,8 @@ cc_prebuilt_binary {
     ],
     // dlopen'ed: TFLite for oss-gpu; libhta_hexagon_runtime (proprietary) for oss-hta
     required: [
-        "libtensorflowlite_jni",
-        "libtensorflowlite_gpu_jni",
+        "libtensorflowlite_jni.oss-nnapi",
+        "libtensorflowlite_gpu_jni.oss-nnapi",
     ],
     strip: {
         none: true,
@@ -28,7 +28,10 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_library_shared {
-    name: "libtensorflowlite_jni",
+    // external/tensorflow has a libtensorflowlite_jni module: keep the file
+    // name (the service dlopens it by soname), not the module name
+    name: "libtensorflowlite_jni.oss-nnapi",
+    stem: "libtensorflowlite_jni",
     owner: "tensorflow",
     srcs: ["lib64/libtensorflowlite_jni.so"],
     shared_libs: [
@@ -45,7 +48,10 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libtensorflowlite_gpu_jni",
+    // external/tensorflow has a libtensorflowlite_jni module: keep the file
+    // name (the service dlopens it by soname), not the module name
+    name: "libtensorflowlite_gpu_jni.oss-nnapi",
+    stem: "libtensorflowlite_gpu_jni",
     owner: "tensorflow",
     srcs: ["lib64/libtensorflowlite_gpu_jni.so"],
     shared_libs: [
