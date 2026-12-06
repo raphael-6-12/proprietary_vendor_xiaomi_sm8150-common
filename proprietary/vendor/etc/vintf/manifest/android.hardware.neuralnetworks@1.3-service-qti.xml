@@ -9,6 +9,5 @@ Confidential and Proprietary - Qualcomm Technologies, Inc.
         <transport>hwbinder</transport>
         <fqname>@1.3::IDevice/qti-default</fqname>
         <fqname>@1.3::IDevice/qti-dsp</fqname>
-        <fqname>@1.3::IDevice/qti-gpu</fqname>
     </hal>
 </manifest>
