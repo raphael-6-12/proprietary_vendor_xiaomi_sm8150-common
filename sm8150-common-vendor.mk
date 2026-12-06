@@ -136,6 +136,7 @@ PRODUCT_PACKAGES += \
     btaudio_offload_if \
     vendor.qti.hardware.bluetooth_audio@2.0-impl \
     vendor.qti.hardware.capabilityconfigstore@1.0-impl \
+    libOpenCL \
     libadreno_utils \
     libadsp_default_listener \
     libadsprpc \
@@ -145,8 +146,8 @@ PRODUCT_PACKAGES += \
     libdiag \
     libfastcvdsp_stub \
     libfastcvopt \
-    libgsl \
     libgpudataproducer \
+    libgsl \
     libmdsprpc \
     libscveCommon \
     libscveCommon_stub \
@@ -236,6 +237,7 @@ PRODUCT_PACKAGES += \
     libGPreqcancel_svc \
     libQSEEComAPI \
     libQTEEConnector_vendor \
+    libRusticlOpenCL \
     libSecureUILib \
     libStDrvInt \
     libaoa \
@@ -243,6 +245,7 @@ PRODUCT_PACKAGES += \
     libcacertclient \
     libcdfw \
     libcdfw_remote_api \
+    libclc_llvm \
     libcne \
     libcneapiclient \
     libcneoplookup \
