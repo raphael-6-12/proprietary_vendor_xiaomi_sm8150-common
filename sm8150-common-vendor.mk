@@ -138,7 +138,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.bluetooth_audio@2.0-impl \
     vendor.qti.hardware.capabilityconfigstore@1.0-impl \
     libOpenCL \
-    libadreno_utils \
     libadsp_default_listener \
     libadsprpc \
     libbluetooth_audio_session_qti \
@@ -261,7 +260,6 @@ PRODUCT_PACKAGES += \
     libdsutils \
     libgdtap \
     libgps.utils \
-    libgpudataproducer \
     libhdr_tm \
     libhexagon_nn_stub \
     libhta \
