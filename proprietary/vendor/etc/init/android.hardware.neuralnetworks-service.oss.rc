@@ -4,3 +4,13 @@ service vendor.neuralnetworks-oss /vendor/bin/hw/android.hardware.neuralnetworks
     user system
     group system
     task_profiles NNApiHALPerformance
+    # Mesa's shader cache is off by default on Android. Without it rusticl recompiles
+    # every OpenCL program on each model preparation (MobileNet v1 float: 12 s -> 1.3 s
+    # warm). LLVM's temporary files go to the same directory instead of /tmp.
+    setenv MESA_SHADER_CACHE_DISABLE false
+    setenv MESA_SHADER_CACHE_DIR /data/vendor/nnhal/oss-gpu
+    setenv TMPDIR /data/vendor/nnhal/oss-gpu
+
+on post-fs-data
+    mkdir /data/vendor/nnhal 0700 system system
+    mkdir /data/vendor/nnhal/oss-gpu 0700 system system

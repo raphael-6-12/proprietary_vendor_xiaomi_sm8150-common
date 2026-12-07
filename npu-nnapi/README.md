@@ -16,7 +16,7 @@ names libtensorflowlite{,_gpu}_jni.oss-nnapi (external/tensorflow has libtensorf
 
 | File | What | Source |
 |---|---|---|
-| `proprietary/vendor/bin/hw/android.hardware.neuralnetworks-service.oss` (md5 `f4caee6f`) | the service | raphael-6-12/npu-nnapi 9ef6bb0, `./build.sh` (NDK r27c, android33) |
+| `proprietary/vendor/bin/hw/android.hardware.neuralnetworks-service.oss` (md5 `d420f3dd`) | the service | raphael-6-12/npu-nnapi 1a16221, `./build.sh` (NDK r27c, android33) |
 | `proprietary/vendor/lib64/libtensorflowlite_jni.so` (md5 `91a704a5`) | TFLite C API | org.tensorflow:tensorflow-lite:2.16.1 AAR, arm64-v8a |
 | `proprietary/vendor/lib64/libtensorflowlite_gpu_jni.so` (md5 `61577cb2`) | TFLite GPU delegate | org.tensorflow:tensorflow-lite-gpu:2.16.1 AAR, arm64-v8a |
 

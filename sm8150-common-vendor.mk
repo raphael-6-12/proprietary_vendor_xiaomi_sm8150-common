@@ -361,7 +361,6 @@ PRODUCT_PACKAGES += \
     qcrild_librilutils \
     qtibus \
     qtimutex \
-    unnhal-acc-adreno \
     unnhal-acc-common \
     unnhal-acc-hta \
     unnhal-acc-hvx \
