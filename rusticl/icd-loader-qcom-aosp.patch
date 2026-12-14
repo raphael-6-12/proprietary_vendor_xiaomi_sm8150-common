@@ -1,0 +1,211 @@
+diff --git a/Android.bp b/Android.bp
+index bf4ddf6..42b21a3 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -25,15 +25,18 @@ license {
+ cc_library_shared {
+     name: "libOpenCL",
+     version_script: "loader/linux/icd_exports.map",
++    stl: "none",
+     srcs: [
+         "loader/icd.c",
+         "loader/icd_dispatch.c",
+         "loader/icd_dispatch_generated.c",
+         "loader/icd_trace.c",
++        "loader/icd_qcom.c",
+         "loader/linux/*.c",
+     ],
+     cflags: [
+         "-DCL_ENABLE_LAYERS",
++        "-DKHR_ICD_DEFAULT_FILENAMES=\"libRusticlOpenCL.so\"",
+         "-DCL_ENABLE_LOADER_MANAGED_DISPATCH",
+         "-DCL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES",
+         "-DCL_SHARED_BUILD",
+diff --git a/loader/icd.c b/loader/icd.c
+index 5747c2a..572b262 100644
+--- a/loader/icd.c
++++ b/loader/icd.c
+@@ -519,6 +519,11 @@ static char *loader_get_next_path(char *path) {
+ void khrIcdVendorsEnumerateEnv(void)
+ {
+     char* icdFilenames = khrIcd_secure_getenv("OCL_ICD_FILENAMES");
++#ifdef KHR_ICD_DEFAULT_FILENAMES
++    /* Android vendor processes cannot be given environment variables */
++    if (!icdFilenames)
++        icdFilenames = strdup(KHR_ICD_DEFAULT_FILENAMES); /* split in place; tiny one-time leak */
++#endif
+     char* cur_file = NULL;
+     char* next_file = NULL;
+     if (icdFilenames)
+diff --git a/loader/icd_qcom.c b/loader/icd_qcom.c
+new file mode 100644
+index 0000000..fc7d875
+--- /dev/null
++++ b/loader/icd_qcom.c
+@@ -0,0 +1,153 @@
++/*
++ * clGetDeviceImageInfoQCOM (cl_qcom_ext_host_ptr) for the raphael rusticl stack.
++ *
++ * Camera plugins built for the Qualcomm OpenCL stack link this entry point
++ * directly against libOpenCL.so. Without it they fail to dlopen. The call is
++ * forwarded to the ICD when it offers the function. Otherwise the row and
++ * slice pitch are derived from the standard device properties, which is what
++ * a buffer-backed image (cl_khr_image2d_from_buffer / ext_host_ptr import)
++ * needs on the rusticl side.
++ */
++
++#include <string.h>
++
++#include <CL/cl.h>
++#include <CL/cl_ext.h>
++
++static size_t qcom_channel_count(cl_channel_order order)
++{
++    switch (order) {
++    case CL_R:
++    case CL_A:
++    case CL_Rx:
++    case CL_INTENSITY:
++    case CL_LUMINANCE:
++    case CL_DEPTH:
++        return 1;
++    case CL_RG:
++    case CL_RA:
++    case CL_RGx:
++        return 2;
++    case CL_RGB:
++    case CL_RGBx:
++        return 3;
++    default:
++        /* RGBA, BGRA, ARGB, ABGR, sRGB variants. Qualcomm YUV orders are
++         * queried per plane with an 8-bit data type, so 1 byte per sample
++         * there is covered by the data type size below. */
++        return order >= 0x4100 ? 1 : 4;
++    }
++}
++
++static size_t qcom_element_size(const cl_image_format *fmt)
++{
++    size_t ch = qcom_channel_count(fmt->image_channel_order);
++
++    switch (fmt->image_channel_data_type) {
++    case CL_SNORM_INT8:
++    case CL_UNORM_INT8:
++    case CL_SIGNED_INT8:
++    case CL_UNSIGNED_INT8:
++        return ch;
++    case CL_SNORM_INT16:
++    case CL_UNORM_INT16:
++    case CL_SIGNED_INT16:
++    case CL_UNSIGNED_INT16:
++    case CL_HALF_FLOAT:
++        return 2 * ch;
++    case CL_SIGNED_INT32:
++    case CL_UNSIGNED_INT32:
++    case CL_FLOAT:
++        return 4 * ch;
++    case CL_UNORM_SHORT_565:
++    case CL_UNORM_SHORT_555:
++        return 2;
++    case CL_UNORM_INT_101010:
++    case CL_UNORM_INT_101010_2:
++        return 4;
++    default:
++        return ch;
++    }
++}
++
++static cl_int qcom_write(size_t value, size_t size, void *out, size_t *size_ret,
++                         size_t natural)
++{
++    if (size_ret)
++        *size_ret = natural;
++    if (!out)
++        return CL_SUCCESS;
++    if (size >= sizeof(size_t) && natural == sizeof(size_t)) {
++        *(size_t *)out = value;
++    } else if (size >= sizeof(cl_uint)) {
++        *(cl_uint *)out = (cl_uint)value;
++    } else {
++        return CL_INVALID_VALUE;
++    }
++    return CL_SUCCESS;
++}
++
++CL_API_ENTRY cl_int CL_API_CALL
++clGetDeviceImageInfoQCOM(cl_device_id device, size_t image_width,
++                         size_t image_height, const cl_image_format *image_format,
++                         cl_image_pitch_info_qcom param_name,
++                         size_t param_value_size, void *param_value,
++                         size_t *param_value_size_ret)
++{
++    cl_platform_id platform = NULL;
++    cl_uint pitch_align = 0;
++    size_t elem, row_align, row_pitch;
++    const size_t slice_align = 4096;
++
++    if (!device)
++        return CL_INVALID_DEVICE;
++    if (!image_format)
++        return CL_INVALID_IMAGE_FORMAT_DESCRIPTOR;
++
++    /* Prefer the ICD's own implementation. */
++    if (clGetDeviceInfo(device, CL_DEVICE_PLATFORM, sizeof(platform), &platform,
++                        NULL) == CL_SUCCESS && platform) {
++        clGetDeviceImageInfoQCOM_fn fn = (clGetDeviceImageInfoQCOM_fn)
++            clGetExtensionFunctionAddressForPlatform(platform,
++                                                     "clGetDeviceImageInfoQCOM");
++        if (fn && fn != clGetDeviceImageInfoQCOM)
++            return fn(device, image_width, image_height, image_format,
++                      param_name, param_value_size, param_value,
++                      param_value_size_ret);
++    }
++
++    elem = qcom_element_size(image_format);
++    if (!elem)
++        elem = 1;
++
++    /* CL_DEVICE_IMAGE_PITCH_ALIGNMENT is in pixels. */
++    clGetDeviceInfo(device, CL_DEVICE_IMAGE_PITCH_ALIGNMENT, sizeof(pitch_align),
++                    &pitch_align, NULL);
++    row_align = pitch_align ? (size_t)pitch_align * elem : 64;
++    if (row_align < 64)
++        row_align = 64;
++
++    row_pitch = image_width * elem;
++    row_pitch = (row_pitch + row_align - 1) / row_align * row_align;
++
++    switch (param_name) {
++    case CL_IMAGE_ROW_PITCH:
++        return qcom_write(row_pitch, param_value_size, param_value,
++                          param_value_size_ret, sizeof(size_t));
++    case CL_IMAGE_SLICE_PITCH: {
++        size_t h = image_height ? image_height : 1;
++        size_t slice = (row_pitch * h + slice_align - 1) / slice_align * slice_align;
++        return qcom_write(slice, param_value_size, param_value,
++                          param_value_size_ret, sizeof(size_t));
++    }
++    case CL_IMAGE_ROW_ALIGNMENT_QCOM:
++        return qcom_write(row_align, param_value_size, param_value,
++                          param_value_size_ret, sizeof(cl_uint));
++    case CL_IMAGE_SLICE_ALIGNMENT_QCOM:
++        return qcom_write(slice_align, param_value_size, param_value,
++                          param_value_size_ret, sizeof(cl_uint));
++    default:
++        return CL_INVALID_VALUE;
++    }
++}
++
+diff --git a/loader/linux/icd_exports.map b/loader/linux/icd_exports.map
+index 978a22d..fac4679 100644
+--- a/loader/linux/icd_exports.map
++++ b/loader/linux/icd_exports.map
+@@ -170,3 +170,8 @@ OPENCL_3.0 {
+         clCreateImageWithProperties;
+         clSetContextDestructorCallback;
+ } OPENCL_2.2;
++
++QCOM_EXT {
++    global:
++        clGetDeviceImageInfoQCOM;
++} OPENCL_3.0;
