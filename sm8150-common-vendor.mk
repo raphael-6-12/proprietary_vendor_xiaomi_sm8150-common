@@ -164,7 +164,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.vpp@1.1 \
     vendor.qti.hardware.vpp@1.2 \
     vendor.qti.hardware.vpp@1.3 \
-    sound_trigger.primary.msmnile \
     libOmxVpp \
     libacdb-fts \
     libacdbloader \
