@@ -135,16 +135,30 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.bluetooth_audio@2.0-impl \
     vendor.qti.hardware.capabilityconfigstore@1.0-impl \
     libOpenCL \
+    libacdb-fts \
+    libacdbloader \
+    libacdbrtac \
+    libadiertac \
     libadsp_default_listener \
     libadsprpc \
+    libaudcal \
     libbluetooth_audio_session_qti \
+    libcapiv2svacnn \
+    libcapiv2vop \
     libcdsp_default_listener \
     libcdsprpc \
     libdapparamstorage \
     libdiag \
     libfastcvdsp_stub \
     libfastcvopt \
+    libgcs-calwrapper \
+    libgcs-ipc \
+    libgcs-osal \
+    libgcs \
+    liblistensoundmodel2 \
     libmdsprpc \
+    libmulawdec \
+    libqtigef \
     libscveCommon \
     libscveCommon_stub \
     libscveObjectSegmentation \
@@ -158,6 +172,12 @@ PRODUCT_PACKAGES += \
     libvpphcp \
     libvpphvx \
     libvpplibrary \
+    libasphere \
+    libhwdap \
+    libqcbassboost \
+    libqcreverb \
+    libqcvirt \
+    libshoebox \
     vendor.dolby.hardware.dms@2.0 \
     vendor.qti.hardware.dsp@1.0 \
     vendor.qti.hardware.fm@1.0_vendor \
@@ -165,29 +185,9 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.vpp@1.2 \
     vendor.qti.hardware.vpp@1.3 \
     libOmxVpp \
-    libacdb-fts \
-    libacdbloader \
-    libacdbrtac \
-    libadiertac \
     libadpcmdec \
-    libaudcal \
-    libcapiv2svacnn \
-    libcapiv2vop \
     libfastcrc \
-    libgcs-calwrapper \
-    libgcs-ipc \
-    libgcs-osal \
-    libgcs \
-    liblistensoundmodel2 \
-    libmulawdec \
-    libqtigef \
     libsmwrapper \
-    libasphere \
-    libhwdap \
-    libqcbassboost \
-    libqcreverb \
-    libqcvirt \
-    libshoebox \
     com.qualcomm.qti.dpm.api@1.0_vendor \
     com.qualcomm.qti.imscmservice@1.0 \
     com.qualcomm.qti.imscmservice@2.0 \
@@ -525,7 +525,7 @@ PRODUCT_PACKAGES += \
     qti \
     rmt_storage \
     slim_daemon \
-    ssgqmigd \
+    ssgqmigd64 \
     ssgtzd \
     tftp_server \
     thermal-engine \
