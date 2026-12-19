@@ -155,7 +155,6 @@ PRODUCT_PACKAGES += \
     liblistensoundmodel2 \
     libmdsprpc \
     libmulawdec \
-    libqtigef \
     libscveCommon \
     libscveCommon_stub \
     libscveObjectSegmentation \
