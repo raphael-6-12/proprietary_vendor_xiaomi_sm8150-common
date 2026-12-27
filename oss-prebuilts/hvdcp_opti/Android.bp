@@ -1,6 +1,6 @@
 // hvdcp_opti, the event-driven charger policy daemon. Built file, see README.md.
-// The device tree adds this namespace only when the tree has no
-// vendor/qcom/opensource/hvdcp_opti to build it from.
+// The device tree adds this namespace unless hvdcp_opti is built from
+// vendor/qcom/opensource/hvdcp_opti (SM8150_OSS_FROM_SOURCE=true).
 soong_namespace {
 }
 

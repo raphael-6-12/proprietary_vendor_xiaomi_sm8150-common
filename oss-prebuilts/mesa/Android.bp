@@ -1,7 +1,7 @@
 // Mesa for the Adreno 640 on the KGSL kernel interface: freedreno OpenGL ES and
 // Turnip Vulkan, installed under the Adreno driver names. Built files, see
-// README.md. The device tree adds this namespace only when the tree has no
-// external/mesa to build them from.
+// README.md. The device tree adds this namespace unless Mesa is built from
+// external/mesa (SM8150_OSS_FROM_SOURCE=true).
 soong_namespace {
 }
 

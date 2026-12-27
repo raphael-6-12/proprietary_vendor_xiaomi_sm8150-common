@@ -1,12 +1,15 @@
 # Built open-source components
 
 Files here are built from source by us and shipped ready-made, so a ROM tree
-does not need the repositories they come from. Each folder is its own Soong
-namespace. The common device tree (msmnile.mk) adds a namespace only when the
-matching source folder is missing from the tree, so a tree that does have the
-source keeps building from it.
+does not need the repositories they come from, and every tree ships the same
+binaries. Each folder is its own Soong namespace, added by the common device
+tree (msmnile.mk).
 
-| Folder | Installs | Built from | Used when the tree lacks |
+To build from source instead, put the source repo in the tree and export
+`SM8150_OSS_FROM_SOURCE=true`; the device tree then leaves these namespaces
+out.
+
+| Folder | Installs | Built from | Source folder |
 |---|---|---|---|
 | `mesa/` | `libEGL_adreno`, `libGLESv1_CM_adreno`, `libGLESv2_adreno`, `libgallium_dri`, `vulkan.adreno`, `libgpudataproducer` (arm64) | Mesa with kondors1995's Adreno 5xx/6xx render fixes and our KGSL fixes, commit 3a0dd4c | `external/mesa` |
 | `hvdcp_opti/` | `/vendor/bin/hvdcp_opti` (arm64) | our charger policy daemon, commit 3921021 | `vendor/qcom/opensource/hvdcp_opti` |
