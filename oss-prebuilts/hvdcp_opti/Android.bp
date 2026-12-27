@@ -1,0 +1,28 @@
+// hvdcp_opti, the event-driven charger policy daemon. Built file, see README.md.
+// The device tree adds this namespace only when the tree has no
+// vendor/qcom/opensource/hvdcp_opti to build it from.
+soong_namespace {
+}
+
+cc_prebuilt_binary {
+    name: "hvdcp_opti",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: ["bin/hvdcp_opti"],
+            shared_libs: [
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    soc_specific: true,
+}

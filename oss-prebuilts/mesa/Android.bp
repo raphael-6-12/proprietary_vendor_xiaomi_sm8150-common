@@ -1,0 +1,161 @@
+// Mesa for the Adreno 640 on the KGSL kernel interface: freedreno OpenGL ES and
+// Turnip Vulkan, installed under the Adreno driver names. Built files, see
+// README.md. The device tree adds this namespace only when the tree has no
+// external/mesa to build them from.
+soong_namespace {
+}
+
+cc_prebuilt_library_shared {
+    name: "libgallium_dri",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/libgallium_dri.so"],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libz",
+                "libc++",
+                "libsync",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libEGL_adreno",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/egl/libEGL_adreno.so"],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libc++",
+                "libnativewindow",
+                "libsync",
+                "libhardware",
+                "libui",
+                "libc",
+                "libm",
+                "libdl",
+                "libgallium_dri",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv1_CM_adreno",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/egl/libGLESv1_CM_adreno.so"],
+            shared_libs: [
+                "libgallium_dri",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv2_adreno",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/egl/libGLESv2_adreno.so"],
+            shared_libs: [
+                "libgallium_dri",
+                "libc",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "egl",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vulkan.adreno",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/hw/vulkan.adreno.so"],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libz",
+                "libc++",
+                "libnativewindow",
+                "libsync",
+                "libhardware",
+                "libui",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    // The file keeps Mesa's own soname, libvulkan_freedreno.so.
+    check_elf_files: false,
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "libgpudataproducer",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: ["lib64/libgpudataproducer.so"],
+            shared_libs: [
+                "libdrm",
+                "liblog",
+                "libz",
+                "libc++",
+                "libsync",
+                "libc",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
