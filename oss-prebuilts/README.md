@@ -11,7 +11,7 @@ out.
 
 | Folder | Installs | Built from | Source folder |
 |---|---|---|---|
-| `mesa/` | `libEGL_adreno`, `libGLESv1_CM_adreno`, `libGLESv2_adreno`, `libgallium_dri`, `vulkan.adreno`, `libgpudataproducer` (arm64) | Mesa with kondors1995's Adreno 5xx/6xx render fixes and our KGSL and YUV sampling fixes, commit 857d44c | `external/mesa` |
+| `mesa/` | `libEGL_adreno`, `libGLESv1_CM_adreno`, `libGLESv2_adreno`, `libgallium_dri`, `vulkan.adreno`, `libgpudataproducer` (arm64) | Mesa with kondors1995's Adreno 5xx/6xx render fixes and our KGSL and YUV sampling fixes, commit fccbcec | `external/mesa` |
 | `hvdcp_opti/` | `/vendor/bin/hvdcp_opti` (arm64) | our charger policy daemon, commit 3921021 | `vendor/qcom/opensource/hvdcp_opti` |
 
 Mesa built on 2026-12-28 with the Mesa repository's `build.sh` (Android NDK r29; see `mesa/BUILD-INFO.txt`), hvdcp_opti on 2026-12-27 in the RisingOS 9.1 (Android 17 QPR2) tree.

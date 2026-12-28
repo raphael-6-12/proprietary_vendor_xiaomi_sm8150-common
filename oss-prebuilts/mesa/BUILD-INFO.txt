@@ -1,9 +1,9 @@
-Mesa 26.3.2 857d44c
+Mesa 26.3.2 fccbcec
 built by build.sh with Android NDK r29, arm64, API 34, platform-sdk-version 37
 Android libraries stubbed (no IMapper buffer backend), libc++ static, libdrm 2.4.133
-sha256 b0e13ff9ebeddaa362343e6a703bd15ac65ff8453ee3c0ef709063d1f384fac1  lib64/libgallium_dri.so
+sha256 71a37e88ada207e56e7f2d477ff4cc1dde0c6d56c6e8e160ef1a0688d570f368  lib64/libgallium_dri.so
 sha256 bf8c883fa6a7007d291ea589143e41684df3497ac7589be367bc4aaaa8f07a8b  lib64/libgpudataproducer.so
 sha256 c6520af7cda0b3cff7a1d82b0777761ef3a27d49a55bd77b8a499ef7ba29a64f  lib64/egl/libEGL_adreno.so
 sha256 710d0676e38c41acb19d47507bb2b4888f348c933ce25aa9d24d3dc5b124c595  lib64/egl/libGLESv1_CM_adreno.so
 sha256 65e74f0f5d2e8f52653371af8b7d1ae0c468de99b63e67e1f0a9f50b3297eff2  lib64/egl/libGLESv2_adreno.so
-sha256 564a7dfd8f0604c643a0bf8d33ad159682bec26550352fca2d6d7b45422bf7da  lib64/hw/vulkan.adreno.so
+sha256 c6b7b0a8dae52ed6c45b9f975bcdac280e046ace55f197873cee2ac1bd1c4559  lib64/hw/vulkan.adreno.so
