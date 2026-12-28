@@ -1,0 +1,26 @@
+# Ask CodeRabbit to review every new pull request.
+# CodeRabbit does not review pull requests of a public repository with
+# fewer than 10 stars by itself; it does when asked in a comment.
+# pull_request_target: the job runs from the base branch with a token that
+# may comment, also for pull requests from forks. It never checks out or
+# runs code of the pull request.
+name: CodeRabbit review
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask CodeRabbit for a review
+        if: github.event.pull_request.draft == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "@coderabbitai review"
