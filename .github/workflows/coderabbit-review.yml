@@ -1,6 +1,9 @@
-# Ask CodeRabbit to review every new pull request.
+# Ask CodeRabbit to review every pull request and wait for the result.
 # CodeRabbit does not review pull requests of a public repository with
-# fewer than 10 stars by itself; it does when asked in a comment.
+# fewer than 10 stars by itself; it does when asked in a comment. Its own
+# check also counts as passed when the review was skipped or rate limited,
+# so the branch rules require this job instead: it passes only when the
+# latest commit was really reviewed. To try again, re-run the job.
 # pull_request_target: the job runs from the base branch with a token that
 # may comment, also for pull requests from forks. It never checks out or
 # runs code of the pull request.
@@ -8,19 +11,46 @@ name: CodeRabbit review
 
 on:
   pull_request_target:
-    types: [opened, reopened, ready_for_review]
+    types: [opened, reopened, ready_for_review, synchronize]
 
 permissions:
+  checks: read
   issues: write
   pull-requests: write
 
+concurrency:
+  group: coderabbit-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
-  ask:
+  passed:
+    name: CodeRabbit passed
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      DRAFT: ${{ github.event.pull_request.draft }}
     steps:
       - name: Ask CodeRabbit for a review
-        if: github.event.pull_request.draft == false
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "@coderabbitai review"
+        run: |
+          if [ "$DRAFT" = true ]; then
+            echo "::error::Draft: reviewed once it is marked ready"
+            exit 1
+          fi
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "@coderabbitai review"
+      - name: Wait for the review of the latest commit
+        run: |
+          for i in $(seq 80); do
+            sleep 30
+            r=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.app.slug == "coderabbitai")] | sort_by(.id) | last | if . == null then "none" else "\(.status) \(.conclusion) \(.output.title)" end') || continue
+            echo "$r"
+            case "$r" in
+              "completed success "*) exit 0 ;;
+              "completed "*"No files to review"*) exit 0 ;;
+              "completed failure "*) break ;;
+            esac
+          done
+          echo "::error::CodeRabbit did not finish a review of $HEAD_SHA"
+          exit 1
